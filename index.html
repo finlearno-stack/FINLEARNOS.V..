@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="hi-EN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINLEARN | Smart tareeke se paisa banana seekho</title>
+    <meta name="description" content="Stock market, SIP, mutual funds aur earning ideas seekhiye simple Hinglish me. No fake promises, only real learning.">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --border-color: rgba(226, 232, 240, 0.8);
+        }
+
+        .dark {
+            --bg-primary: #0a0f1d;
+            --bg-secondary: #0f172a;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-blue: #60a5fa;
+            --accent-purple: #a78bfa;
+            --accent-green: #34d399;
+            --accent-red: #f87171;
+            --card-bg: rgba(15, 23, 42, 0.8);
+            --border-color: rgba(51, 65, 85, 0.8);
+        }
+
+        .dark-blue {
+            --bg-primary: #020617;
+            --bg-secondary: #0a0f1d;
+            --text-primary: #e2e8f0;
+            --text-secondary: #64748b;
+            --accent-blue: #3b82f6;
+            --accent-purple: #a855f7;
+            --accent-green: #22c55e;
+            --accent-red: #ef4444;
+            --card-bg: rgba(2, 6, 23, 0.9);
+            --border-color: rgba(30, 41, 59, 0.8);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        .glass {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+        }
+
+        .dark .glass, .dark-blue .glass {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+        }
+
+        .premium-shadow {
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1), 
+                        0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .dark .premium-shadow, .dark-blue .premium-shadow {
+            box-shadow: 0 10px 40px -5px rgba(0, 0, 0, 0.7), 
+                        0 0 20px rgba(59, 130, 246, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-btn {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            transition: all 0.3s ease;
+        }
+
+        .gradient-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .logo-glow {
+            filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.4));
+            animation: pulse-glow 2s infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            from { filter: drop-shadow(0 0 2px rgba(255, 215, 0, 0.3)); }
+            to { filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.6)); }
+        }
+
+        .intro-anim {
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .pulse-green { animation: pulseGreen 2s infinite; }
+        @keyframes pulseGreen {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .card-hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        .card-hover:hover::before {
+            left: 100%;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .dark .card-hover:hover, .dark-blue .card-hover:hover {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 30px rgba(59, 130, 246, 0.15);
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px) scale(0.98);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Market flash animations */
+        .price-up {
+            animation: priceUp 0.8s ease-out;
+        }
+        .price-down {
+            animation: priceDown 0.8s ease-out;
+        }
+        @keyframes priceUp {
+            0% { background-color: rgba(16,185,129,0.25); box-shadow: 0 0 20px rgba(16,185,129,0.3); }
+            100% { background-color: transparent; box-shadow: none; }
+        }
+        @keyframes priceDown {
+            0% { background-color: rgba(239,68,68,0.25); box-shadow: 0 0 20px rgba(239,68,68,0.3); }
+            100% { background-color: transparent; box-shadow: none; }
+        }
+
+        /* Market Background & Professional Dashboard Styles */
+        .market-gradient-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at top left, rgba(59, 130, 246, 0.18), transparent 55%),
+                radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.16), transparent 55%);
+            opacity: 0.9;
+        }
+        .dark .market-gradient-bg,
+        .dark-blue .market-gradient-bg {
+            background:
+                radial-gradient(circle at top left, rgba(59, 130, 246, 0.32), transparent 55%),
+                radial-gradient(circle at bottom right, rgba(139, 92, 246, 0.26), transparent 55%);
+        }
+
+        .market-grid-overlay {
+            position: absolute;
+            inset: 12%;
+            background-image:
+                linear-gradient(to right, rgba(148, 163, 184, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.35;
+            mask-image: radial-gradient(circle at top, black 0, transparent 65%);
+            -webkit-mask-image: radial-gradient(circle at top, black 0, transparent 65%);
+        }
+
+        #market .glass {
+            background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.95));
+            border-radius: 24px;
+        }
+        .dark #market .glass,
+        .dark-blue #market .glass {
+            background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.92));
+        }
+
+        .market-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            margin: 10px 0;
+            border-radius: 18px;
+            background: radial-gradient(circle at top left, rgba(148, 163, 184, 0.15), transparent 60%), var(--card-bg);
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .market-row::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.18), transparent);
+            opacity: 0;
+            transform: translateX(-40%);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .market-row::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--accent-blue);
+            opacity: 0.3;
+            transition: opacity 0.3s ease, background 0.3s ease;
+        }
+        .market-row:hover::before {
+            opacity: 1;
+            transform: translateX(40%);
+        }
+        .market-row:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 35px -20px rgba(15, 23, 42, 0.7);
+            background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.16), transparent 60%), var(--card-bg);
+            border-color: rgba(59, 130, 246, 0.65);
+        }
+        .market-row.profit::after {
+            background: var(--accent-green);
+            opacity: 1;
+        }
+        .market-row.loss::after {
+            background: var(--accent-red);
+            opacity: 1;
+        }
+
+        .profit-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            animation: pulse-indicator 2.4s infinite;
+        }
+        .profit-indicator.green {
+            color: var(--accent-green);
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            box-shadow: 0 0 14px rgba(16, 185, 129, 0.45);
+        }
+        .profit-indicator.red {
+            color: var(--accent-red);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            box-shadow: 0 0 14px rgba(239, 68, 68, 0.45);
+        }
+        @keyframes pulse-indicator {
+            0%, 100% { transform: translateY(0); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+            50% { transform: translateY(-1px); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+        }
+
+        /* Enhanced Sparkline */
+        .sparkline-container {
+            width: 90px;
+            height: 48px;
+            position: relative;
+        }
+        .sparkline-container::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 10px;
+            background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.4), transparent 55%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .market-row:hover .sparkline-container::before {
+            opacity: 1;
+        }
+
+        /* Theme Selector */
+        .theme-selector {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px;
+            background: var(--bg-secondary);
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+        }
+        .theme-option {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid transparent;
+        }
+        .theme-option:hover {
+            transform: scale(1.1);
+        }
+        .theme-option.active {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+        .theme-option.light {
+            background: linear-gradient(135deg, #ffffff, #f1f5f9);
+        }
+        .theme-option.dark {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+        }
+        .theme-option.dark-blue {
+            background: linear-gradient(135deg, #020617, #1e3a5f);
+        }
+
+        /* Enhanced Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradient-shift 3s ease infinite;
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating particles animation */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Glowing animated border for market video */
+        .market-video-shell {
+            position: relative;
+            border-radius: 1.75rem;
+            overflow: hidden;
+        }
+        .market-video-shell::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            background: conic-gradient(from 180deg, #22c55e, #3b82f6, #8b5cf6, #22c55e);
+            opacity: 0.65;
+            animation: rotateBorder 9s linear infinite;
+            z-index: -1;
+        }
+        @keyframes rotateBorder {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Hide scrollbar for market tables */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Custom pricing glow */
+        .pro-glow {
+            border: 2px solid #8b5cf6;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Loading Screen */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .dark #loader { background: #0a0f1d; }
+
+        .sticky-bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+        }
+
+        /* ============================================
+           ENHANCED ANIMATIONS & EFFECTS
+           ============================================ */
+
+        /* Floating Icons Animation */
+        .float-icon {
+            position: absolute;
+            animation: floatIcon 6s ease-in-out infinite;
+            opacity: 0.6;
+        }
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Shimmer Effect */
+        .shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 200%; }
+        }
+
+        /* Bounce In Animation */
+        .bounce-in {
+            animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Rotate In Animation */
+        .rotate-in {
+            animation: rotateIn 0.6s ease-out;
+        }
+        @keyframes rotateIn {
+            from { transform: rotate(-180deg) scale(0); opacity: 0; }
+            to { transform: rotate(0) scale(1); opacity: 1; }
+        }
+
+        /* Slide In Left/Right */
+        .slide-in-left {
+            animation: slideInLeft 0.6s ease-out;
+        }
+        @keyframes slideInLeft {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .slide-in-right {
+            animation: slideInRight 0.6s ease-out;
+        }
+        @keyframes slideInRight {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Scale In Animation */
+        .scale-in {
+            animation: scaleIn 0.5s ease-out;
+        }
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Flip In Animation */
+        .flip-in {
+            animation: flipIn 0.7s ease-out;
+        }
+        @keyframes flipIn {
+            from { transform: perspective(400px) rotateY(90deg); opacity: 0; }
+            to { transform: perspective(400px) rotateY(0); opacity: 1; }
+        }
+
+        /* Wobble Animation */
+        .wobble {
+            animation: wobble 1s ease-in-out;
+        }
+        @keyframes wobble {
+            0%, 100% { transform: translateX(0); }
+            15% { transform: translateX(-15px) rotate(-5deg); }
+            30% { transform: translateX(10px) rotate(3deg); }
+            45% { transform: translateX(-10px) rotate(-3deg); }
+            60% { transform: translateX(5px) rotate(2deg); }
+            75% { transform: translateX(-5px) rotate(-1deg); }
+        }
+
+        /* Pulse Scale Animation */
+        .pulse-scale {
+            animation: pulseScale 2s infinite;
+        }
+        @keyframes pulseScale {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Glow Pulse Animation */
+        .glow-pulse {
+            animation: glowPulse 2s infinite alternate;
+        }
+        @keyframes glowPulse {
+            from { box-shadow: 0 0 5px rgba(59, 130, 246, 0.5); }
+            to { box-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 0 0 40px rgba(139, 92, 246, 0.4); }
+        }
+
+        /* Typing Effect */
+        .typing-effect {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid var(--accent-blue);
+            animation: typing 3s steps(40) 1s forwards, blink 0.75s step-end infinite;
+            width: 0;
+        }
+        @keyframes typing {
+            to { width: 100%; }
+        }
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        /* Morphing Background */
+        .morph-bg {
+            position: relative;
+        }
+        .morph-bg::before {
+            content: '';
+            position: absolute;
+            inset: -50%;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+            animation: morphMove 20s ease-in-out infinite;
+            z-index: -1;
+        }
+        @keyframes morphMove {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(30px, -30px) rotate(5deg); }
+            50% { transform: translate(-20px, 20px) rotate(-5deg); }
+            75% { transform: translate(20px, 30px) rotate(3deg); }
+        }
+
+        /* Stagger Animation Delays */
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+
+        /* Magnetic Button Effect */
+        .magnetic-btn {
+            transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .magnetic-btn:hover {
+            transform: scale(1.05) translateY(-2px);
+        }
+
+        /* Ripple Effect */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        .ripple::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        .ripple:active::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* ============================================
+           ENHANCED MARKET DASHBOARD STYLES
+           ============================================ */
+
+        /* Live Market Section - Separate & Enhanced */
+        #live-market {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .market-hero-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+                linear-gradient(225deg, rgba(16, 185, 129, 0.05) 0%, transparent 50%),
+                linear-gradient(315deg, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+            animation: marketBgShift 15s ease-in-out infinite;
+        }
+        @keyframes marketBgShift {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.02); }
+        }
+
+        .market-dashboard-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(248,250,252,0.95));
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            border-radius: 24px;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .dark .market-dashboard-card,
+        .dark-blue .market-dashboard-card {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.95));
+            border-color: rgba(51, 65, 85, 0.8);
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+        }
+        .market-dashboard-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 
+                0 35px 60px -15px rgba(0, 0, 0, 0.2),
+                0 0 30px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Enhanced Market Row - Professional Trading Style */
+        .market-row-pro {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.2fr 100px;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 20px;
+            margin: 8px 0;
+            border-radius: 16px;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.9) 0%, 
+                rgba(248, 250, 252, 0.9) 100%);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .dark .market-row-pro,
+        .dark-blue .market-row-pro {
+            background: linear-gradient(135deg, 
+                rgba(15, 23, 42, 0.9) 0%, 
+                rgba(30, 41, 59, 0.9) 100%);
+            border-color: rgba(51, 65, 85, 0.6);
+        }
+        .market-row-pro::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--accent-blue), var(--accent-purple));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .market-row-pro:hover::before {
+            opacity: 1;
+        }
+        .market-row-pro:hover {
+            transform: translateX(8px);
+            box-shadow: 0 10px 40px -10px rgba(59, 130, 246, 0.3);
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+        .market-row-pro.profit {
+            border-left: 3px solid var(--accent-green);
+        }
+        .market-row-pro.loss {
+            border-left: 3px solid var(--accent-red);
+        }
+
+        /* Asset Info Section */
+        .asset-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .asset-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+        .asset-icon.up {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.05));
+            color: var(--accent-green);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
+        }
+        .asset-icon.down {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(239, 68, 68, 0.05));
+            color: var(--accent-red);
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.2);
+        }
+        .asset-details h4 {
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+        }
+        .asset-details span {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* Price Section */
+        .price-section {
+            text-align: right;
+        }
+        .current-price {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .price-change {
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 4px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        .price-change.up {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-green);
+        }
+        .price-change.down {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--accent-red);
+        }
+
+        /* P&L Analytics Section - Right Side */
+        .analytics-section {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+        }
+        .pnl-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            animation: badgePulse 2s infinite;
+        }
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        .pnl-badge.profit {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.1));
+            color: var(--accent-green);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.25);
+        }
+        .pnl-badge.loss {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.1));
+            color: var(--accent-red);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.25);
+        }
+        .pnl-amount {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .sentiment-bar {
+            width: 80px;
+            height: 4px;
+            background: rgba(148, 163, 184, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+        .sentiment-fill {
+            height: 100%;
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+        .sentiment-fill.bullish {
+            background: linear-gradient(90deg, var(--accent-green), #34d399);
+        }
+        .sentiment-fill.bearish {
+            background: linear-gradient(90deg, var(--accent-red), #f87171);
+        }
+
+        /* Sparkline Container Enhanced */
+        .sparkline-wrap {
+            width: 100px;
+            height: 50px;
+            position: relative;
+        }
+
+        /* Live Indicator */
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-green);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: livePulse 1.5s infinite;
+        }
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        /* Market Section Header */
+        .market-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+        }
+        .dark .market-header,
+        .dark-blue .market-header {
+            border-color: rgba(51, 65, 85, 0.5);
+        }
+
+        /* Ticker Animation */
+        .market-ticker {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+        .ticker-content {
+            display: inline-flex;
+            animation: ticker 30s linear infinite;
+        }
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 24px;
+            font-size: 0.85rem;
+        }
+
+        /* ============================================
+           ENHANCED LOGO STYLES - EXACT MATCH
+           ============================================ */
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-shield {
+            width: 50px;
+            height: 50px;
+            position: relative;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo-fin {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 50%, #0369a1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-learn {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Logo Animation */
+        .logo-animated {
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .logo-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .logo-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.3) 50%,
+                transparent 70%
+            );
+            animation: logoShine 3s infinite;
+        }
+        @keyframes logoShine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Intro Loader -->
+    <div id="loader">
+        <div class="intro-anim flex flex-col items-center">
+            <!-- Exact Logo Match -->
+            <div class="logo-container logo-animated logo-shine mb-4">
+                <svg width="140" height="120" viewBox="0 0 300 220" class="logo-shield">
+                    <defs>
+                        <linearGradient id="shieldBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#0090ff"/>
+                            <stop offset="50%" stop-color="#0078e0"/>
+                            <stop offset="100%" stop-color="#005bb5"/>
+                        </linearGradient>
+                        <linearGradient id="barGold" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#f8d27a"/>
+                            <stop offset="100%" stop-color="#c48712"/>
+                        </linearGradient>
+                        <linearGradient id="shieldGoldBottom" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#f1b933"/>
+                            <stop offset="100%" stop-color="#c57b10"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Shield main -->
+                    <path d="M150 10 C120 25 90 35 60 40 L60 120 C60 160 95 190 150 210 C205 190 240 160 240 120 L240 40 C210 35 180 25 150 10 Z" fill="url(#shieldBlue)"/>
+                    <!-- Gold lower shield area -->
+                    <path d="M60 115 L60 120 C60 160 95 190 150 210 C205 190 240 160 240 120 L240 115 C215 140 188 155 150 160 C112 155 85 140 60 115 Z" fill="url(#shieldGoldBottom)" opacity="0.95"/>
+                    <!-- Bars -->
+                    <rect x="90" y="105" width="26" height="60" rx="6" fill="url(#barGold)"/>
+                    <rect x="130" y="85" width="26" height="80" rx="6" fill="url(#barGold)"/>
+                    <rect x="170" y="65" width="26" height="100" rx="6" fill="url(#barGold)"/>
+                    <!-- Growth Arrow -->
+                    <path d="M75 145 C110 135 130 120 155 105 C180 90 205 75 230 60" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M214 54 L235 52 L232 73" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h1 class="text-4xl font-extrabold tracking-wider">
+                <span class="logo-fin">FIN</span><span class="logo-learn">LEARN</span>
+            </h1>
+            <p class="text-gray-500 mt-3 animate-pulse">Loading your financial future...</p>
+            <div class="mt-6 flex gap-2">
+                <span class="w-2 h-2 bg-blue-500 rounded-full animate-bounce"></span>
+                <span class="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style="animation-delay: 0.1s"></span>
+                <span class="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-40 glass premium-shadow transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo -->
+                <div class="logo-container cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <!-- Closer match to provided FINLEARN logo (shield + gold bars + arrow) -->
+                    <svg width="45" height="45" viewBox="0 0 300 220" class="logo-glow">
+                        <defs>
+                            <linearGradient id="navShieldBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0090ff"/>
+                                <stop offset="50%" stop-color="#0078e0"/>
+                                <stop offset="100%" stop-color="#005bb5"/>
+                            </linearGradient>
+                            <linearGradient id="navGoldTop" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#f8d27a"/>
+                                <stop offset="100%" stop-color="#c48712"/>
+                            </linearGradient>
+                            <linearGradient id="navGoldBottom" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f1b933"/>
+                                <stop offset="100%" stop-color="#c57b10"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Shield -->
+                        <path d="M150 10 C120 25 90 35 60 40 L60 120 C60 160 95 190 150 210 C205 190 240 160 240 120 L240 40 C210 35 180 25 150 10 Z" fill="url(#navShieldBlue)"/>
+                        <!-- Gold lower shield tint -->
+                        <path d="M60 115 L60 120 C60 160 95 190 150 210 C205 190 240 160 240 120 L240 115 C215 140 188 155 150 160 C112 155 85 140 60 115 Z" fill="url(#navGoldBottom)" opacity="0.9"/>
+                        <!-- Bars -->
+                        <rect x="90" y="105" width="26" height="60" rx="6" fill="url(#navGoldTop)"/>
+                        <rect x="130" y="85" width="26" height="80" rx="6" fill="url(#navGoldTop)"/>
+                        <rect x="170" y="65" width="26" height="100" rx="6" fill="url(#navGoldTop)"/>
+                        <!-- Upward arrow -->
+                        <path d="M75 145 C110 135 130 120 155 105 C180 90 205 75 230 60" fill="none" stroke="white" stroke-width="11" stroke-linecap="round"/>
+                        <path d="M214 54 L235 52 L232 73" fill="none" stroke="white" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="logo-text">
+                        <span class="logo-fin">FIN</span><span class="logo-learn">LEARN</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#market" class="font-medium hover:text-blue-600 transition">Market</a>
+                    <a href="#sip" class="font-medium hover:text-blue-600 transition">SIP Calculator</a>
+                    <a href="#pricing" class="font-medium hover:text-blue-600 transition">Premium</a>
+                    <a href="#contact" class="font-medium hover:text-blue-600 transition">Support</a>
+                    
+                    <!-- Theme Selector -->
+                    <div class="theme-selector">
+                        <div class="theme-option light active" data-theme="light" title="Light Theme">
+                            <i data-lucide="sun" class="w-4 h-4 text-amber-500"></i>
+                        </div>
+                        <div class="theme-option dark" data-theme="dark" title="Dark Theme">
+                            <i data-lucide="moon" class="w-4 h-4 text-slate-400"></i>
+                        </div>
+                        <div class="theme-option dark-blue" data-theme="dark-blue" title="Dark Blue Theme">
+                            <i data-lucide="star" class="w-4 h-4 text-blue-400"></i>
+                        </div>
+                    </div>
+                    
+                    <a href="https://rzp.io/rzp/VnZo0OW" target="_blank" class="gradient-btn text-white px-6 py-2 rounded-full font-semibold">Join Now</a>
+                </div>
+
+                <!-- Mobile Header Right -->
+                <div class="md:hidden flex items-center space-x-2">
+                    <div class="theme-selector scale-75">
+                        <div class="theme-option light active" data-theme="light" title="Light">
+                            <i data-lucide="sun" class="w-3 h-3 text-amber-500"></i>
+                        </div>
+                        <div class="theme-option dark" data-theme="dark" title="Dark">
+                            <i data-lucide="moon" class="w-3 h-3 text-slate-400"></i>
+                        </div>
+                        <div class="theme-option dark-blue" data-theme="dark-blue" title="Dark Blue">
+                            <i data-lucide="star" class="w-3 h-3 text-blue-400"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Nav -->
+    <div class="sticky-bottom-nav md:hidden glass border-t border-gray-200 dark:border-gray-800">
+        <div class="flex justify-around items-center py-3">
+            <a href="#" class="flex flex-col items-center space-y-1 text-blue-600">
+                <i data-lucide="home" class="w-6 h-6"></i>
+                <span class="text-xs">Home</span>
+            </a>
+            <a href="#market" class="flex flex-col items-center space-y-1 text-gray-500 dark:text-gray-400">
+                <i data-lucide="line-chart" class="w-6 h-6"></i>
+                <span class="text-xs">Market</span>
+            </a>
+            <a href="#sip" class="flex flex-col items-center space-y-1 text-gray-500 dark:text-gray-400">
+                <i data-lucide="calculator" class="w-6 h-6"></i>
+                <span class="text-xs">SIP</span>
+            </a>
+            <a href="#pricing" class="flex flex-col items-center space-y-1 text-gray-500 dark:text-gray-400">
+                <i data-lucide="zap" class="w-6 h-6"></i>
+                <span class="text-xs">Premium</span>
+            </a>
+            <a href="#contact" class="flex flex-col items-center space-y-1 text-gray-500 dark:text-gray-400">
+                <i data-lucide="message-square" class="w-6 h-6"></i>
+                <span class="text-xs">Help</span>
+            </a>
+        </div>
+    </div>
+
+    <main class="pt-24 pb-20 md:pb-0">
+        
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden px-4 py-12 md:py-24 reveal morph-bg">
+            <!-- Floating Icons -->
+            <div class="float-icon top-20 left-10 text-blue-500/30" style="animation-delay: 0s;">
+                <i data-lucide="trending-up" class="w-16 h-16"></i>
+            </div>
+            <div class="float-icon top-40 right-20 text-purple-500/30" style="animation-delay: 1s;">
+                <i data-lucide="bar-chart-3" class="w-12 h-12"></i>
+            </div>
+            <div class="float-icon bottom-40 left-20 text-green-500/30" style="animation-delay: 2s;">
+                <i data-lucide="wallet" class="w-14 h-14"></i>
+            </div>
+            <div class="float-icon bottom-20 right-10 text-yellow-500/30" style="animation-delay: 0.5s;">
+                <i data-lucide="coins" class="w-10 h-10"></i>
+            </div>
+
+            <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10">
+                <div class="space-y-6 text-center md:text-left">
+                    <div class="inline-block px-4 py-1.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-bold text-sm tracking-wide pulse-green shimmer">
+                        🚀 ₹49 me premium finance learning!
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight bounce-in">
+                        Smart tareeke se <span class="gradient-text">paisa banana</span> seekho – FINLEARN ke saath
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-xl mx-auto md:mx-0 slide-in-left">
+                        Stock market, SIP, mutual funds aur earning ideas – sab kuch simple Hinglish me. No jargon, only simple logic.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-4">
+                        <a href="https://rzp.io/rzp/GO0KeiEJ" target="_blank" class="gradient-btn text-white px-8 py-4 rounded-xl font-bold text-lg text-center magnetic-btn ripple glow-pulse">
+                            Start Pro Journey (₹199)
+                        </a>
+                        <a href="https://rzp.io/rzp/VnZo0OW" target="_blank" class="border-2 border-blue-500 text-blue-500 dark:text-blue-400 px-8 py-4 rounded-xl font-bold text-lg text-center hover:bg-blue-50 dark:hover:bg-blue-900/20 magnetic-btn ripple transition-all hover:scale-105">
+                            Basic Plan (₹49)
+                        </a>
+                    </div>
+                    <div class="flex items-center justify-center md:justify-start space-x-6 pt-8">
+                        <div class="text-center scale-in stagger-1">
+                            <p class="text-3xl font-bold gradient-text" id="counter-users">0</p>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest">Active Learners</p>
+                        </div>
+                        <div class="h-10 w-px bg-gray-300 dark:bg-gray-700"></div>
+                        <div class="text-center scale-in stagger-2">
+                            <p class="text-3xl font-bold text-yellow-500" id="counter-rating">0</p>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest">User Rating</p>
+                        </div>
+                        <div class="h-10 w-px bg-gray-300 dark:bg-gray-700 hidden sm:block"></div>
+                        <div class="text-center scale-in stagger-3 hidden sm:block">
+                            <p class="text-3xl font-bold text-green-500">4.9</p>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest">App Rating</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image / Visual -->
+                <div class="relative group slide-in-right">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-blue-400/20 to-purple-500/20 blur-3xl rounded-full animate-pulse"></div>
+                    <div class="relative glass rounded-[2.5rem] p-4 premium-shadow transform group-hover:rotate-1 transition-transform duration-500 card-hover">
+                        <img src="https://images.unsplash.com/photo-1611974717483-5828ff79ed41?auto=format&fit=crop&q=80&w=800" alt="Finance Chart" class="rounded-[2rem] w-full">
+                        <div class="absolute -bottom-6 -left-6 glass p-4 rounded-2xl premium-shadow animate-bounce">
+                            <div class="flex items-center space-x-3">
+                                <div class="p-2 bg-gradient-to-br from-green-500 to-green-600 rounded-lg text-white pulse-scale">
+                                    <i data-lucide="trending-up" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500">Profit potential</p>
+                                    <p class="font-bold text-green-600">+24.5%</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -right-4 glass p-3 rounded-xl premium-shadow rotate-in">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white text-xs font-bold">₹</div>
+                                <div>
+                                    <p class="text-[10px] text-gray-500">SIP Returns</p>
+                                    <p class="text-sm font-bold text-blue-600">+18.2%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Market Dashboard - Separate Section -->
+        <section id="live-market" class="py-20 relative overflow-hidden">
+            <div class="market-hero-bg"></div>
+            
+            <!-- Animated Background Video -->
+            <div class="absolute inset-0 opacity-20 pointer-events-none">
+                <video class="w-full h-full object-cover" autoplay muted loop playsinline>
+                    <source src="https://cdn.coverr.co/videos/coverr-stock-market-trading-1634/1080p.mp4" type="video/mp4">
+                </video>
+                <div class="absolute inset-0 bg-gradient-to-b from-transparent via-white/80 to-white dark:via-gray-900/80 dark:to-gray-900"></div>
+            </div>
+
+            <div class="relative max-w-7xl mx-auto px-4">
+                <!-- Section Header -->
+                <div class="text-center mb-16 reveal">
+                    <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-green-500/10 to-blue-500/10 border border-green-500/20 mb-6">
+                        <span class="live-indicator">
+                            <span class="live-dot"></span>
+                            Live Market
+                        </span>
+                        <span class="text-xs font-semibold text-gray-600 dark:text-gray-400">Real-time Updates</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-extrabold mb-4">
+                        <span class="gradient-text">Live Market</span> Dashboard
+                    </h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                        Indian indices, bluechip stocks aur global markets ka real-time view. 
+                        <span class="text-blue-500 font-medium">Practice & learning ke liye.</span>
+                    </p>
+                    <p class="text-xs text-gray-400 mt-3 italic">Data simulated for educational purpose only.</p>
+                </div>
+
+                <!-- Market Ticker -->
+                <div class="market-ticker mb-8 py-3 bg-gray-100 dark:bg-gray-800/50 rounded-full overflow-hidden reveal">
+                    <div class="ticker-content">
+                        <span class="ticker-item"><span class="text-green-500">▲</span> NIFTY 50 <span class="font-bold">+0.85%</span></span>
+                        <span class="ticker-item"><span class="text-red-500">▼</span> BANK NIFTY <span class="font-bold">-0.42%</span></span>
+                        <span class="ticker-item"><span class="text-green-500">▲</span> SENSEX <span class="font-bold">+0.72%</span></span>
+                        <span class="ticker-item"><span class="text-green-500">▲</span> RELIANCE <span class="font-bold">+1.25%</span></span>
+                        <span class="ticker-item"><span class="text-green-500">▲</span> Bitcoin <span class="font-bold">+2.45%</span></span>
+                        <span class="ticker-item"><span class="text-green-500">▲</span> NASDAQ <span class="font-bold">+1.12%</span></span>
+                        <!-- Duplicate for seamless loop -->
+                        <span class="ticker-item"><span class="text-green-500">▲</span> NIFTY 50 <span class="font-bold">+0.85%</span></span>
+                        <span class="ticker-item"><span class="text-red-500">▼</span> BANK NIFTY <span class="font-bold">-0.42%</span></span>
+                        <span class="ticker-item"><span class="text-green-500">▲</span> SENSEX <span class="font-bold">+0.72%</span></span>
+                        <span class="ticker-item"><span class="text-green-500">▲</span> RELIANCE <span class="font-bold">+1.25%</span></span>
+                        <span class="ticker-item"><span class="text-green-500">▲</span> Bitcoin <span class="font-bold">+2.45%</span></span>
+                        <span class="ticker-item"><span class="text-green-500">▲</span> NASDAQ <span class="font-bold">+1.12%</span></span>
+                    </div>
+                </div>
+
+                <!-- Dashboard Grid -->
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <!-- Dashboard 1: Indian Indices -->
+                    <div class="market-dashboard-card p-6 reveal stagger-1">
+                        <div class="market-header">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white">
+                                    <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg">Indian Indices</h3>
+                                    <p class="text-xs text-gray-500">NSE & BSE Markets</p>
+                                </div>
+                            </div>
+                            <span class="live-indicator">
+                                <span class="live-dot"></span>
+                                LIVE
+                            </span>
+                        </div>
+                        <div id="market-1" class="space-y-2">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Dashboard 2: Bluechip Stocks -->
+                    <div class="market-dashboard-card p-6 reveal stagger-2">
+                        <div class="market-header">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white">
+                                    <i data-lucide="building-2" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg">Bluechip Stocks</h3>
+                                    <p class="text-xs text-gray-500">Large Cap Leaders</p>
+                                </div>
+                            </div>
+                            <span class="live-indicator">
+                                <span class="live-dot"></span>
+                                LIVE
+                            </span>
+                        </div>
+                        <div id="market-2" class="space-y-2">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Dashboard 3: Global & Crypto -->
+                    <div class="market-dashboard-card p-6 reveal stagger-3">
+                        <div class="market-header">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center text-white">
+                                    <i data-lucide="globe" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg">Global & Crypto</h3>
+                                    <p class="text-xs text-gray-500">24/7 Markets</p>
+                                </div>
+                            </div>
+                            <span class="live-indicator" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b; border-color: rgba(245, 158, 11, 0.3);">
+                                <span class="live-dot" style="background: #f59e0b;"></span>
+                                24/7
+                            </span>
+                        </div>
+                        <div id="market-3" class="space-y-2">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Market Stats Bar -->
+                <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+                    <div class="glass p-4 rounded-2xl text-center card-hover">
+                        <p class="text-2xl font-bold text-green-500">+1,247</p>
+                        <p class="text-xs text-gray-500">Advancers</p>
+                    </div>
+                    <div class="glass p-4 rounded-2xl text-center card-hover">
+                        <p class="text-2xl font-bold text-red-500">-892</p>
+                        <p class="text-xs text-gray-500">Decliners</p>
+                    </div>
+                    <div class="glass p-4 rounded-2xl text-center card-hover">
+                        <p class="text-2xl font-bold text-blue-500">156</p>
+                        <p class="text-xs text-gray-500">Unchanged</p>
+                    </div>
+                    <div class="glass p-4 rounded-2xl text-center card-hover">
+                        <p class="text-2xl font-bold text-purple-500">₹14.2T</p>
+                        <p class="text-xs text-gray-500">Total Volume</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIP Calculator Section -->
+        <section id="sip" class="py-20 px-4 reveal morph-bg">
+            <div class="max-w-6xl mx-auto glass rounded-[3rem] p-8 md:p-12 premium-shadow card-hover">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-8">
+                        <div class="bounce-in">
+                            <h2 class="text-3xl md:text-4xl font-bold mb-4">SIP Power Samjho <span class="text-4xl">📈</span></h2>
+                            <p class="text-gray-600 dark:text-gray-400 text-lg">Chote investment se bada wealth kaise banaye?</p>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Monthly Investment (₹)</label>
+                                <input type="range" id="sip-monthly-range" min="500" max="100000" step="500" value="5000" class="w-full h-2 bg-blue-100 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                                <input type="number" id="sip-monthly" value="5000" class="mt-2 block w-full px-4 py-3 rounded-xl border-gray-200 dark:bg-gray-800 dark:border-gray-700">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Expected Return (% p.a.)</label>
+                                <input type="range" id="sip-return-range" min="1" max="30" step="0.5" value="12" class="w-full h-2 bg-blue-100 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                                <input type="number" id="sip-return" value="12" class="mt-2 block w-full px-4 py-3 rounded-xl border-gray-200 dark:bg-gray-800 dark:border-gray-700">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Years</label>
+                                <input type="range" id="sip-years-range" min="1" max="40" value="10" class="w-full h-2 bg-blue-100 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                                <input type="number" id="sip-years" value="10" class="mt-2 block w-full px-4 py-3 rounded-xl border-gray-200 dark:bg-gray-800 dark:border-gray-700">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-2xl">
+                                <p class="text-xs text-gray-500">Total Invested</p>
+                                <p class="text-xl font-bold text-blue-600" id="sip-total-invested">₹6,00,000</p>
+                            </div>
+                            <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-2xl">
+                                <p class="text-xs text-gray-500">Wealth Gained</p>
+                                <p class="text-xl font-bold text-green-500" id="sip-wealth-gained">₹5,61,695</p>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-blue-600 text-white rounded-3xl text-center">
+                            <p class="text-sm opacity-80">Total Wealth After <span id="display-years">10</span> Years</p>
+                            <p class="text-3xl font-bold" id="sip-final-wealth">₹11,61,695</p>
+                        </div>
+                        <p class="text-[10px] text-gray-400 italic">Market risks apply. Ye platform sirf learning purpose ke liye hai.</p>
+                    </div>
+
+                    <div class="h-[400px]">
+                        <canvas id="sipChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="py-20 bg-gray-50 dark:bg-gray-900/50 overflow-hidden reveal morph-bg">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-5xl font-extrabold mb-4 bounce-in">Pick Your Path to <span class="gradient-text">Wealth</span></h2>
+                    <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">Sasta learning, mehenga return. Choose a plan that fits your goal.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <!-- Basic Plan -->
+                    <div class="glass p-10 rounded-[2.5rem] premium-shadow border border-gray-100 card-hover flex flex-col slide-in-left">
+                        <div class="mb-8">
+                            <h3 class="text-2xl font-bold mb-2">Basic Premium</h3>
+                            <div class="flex items-baseline space-x-1">
+                                <span class="text-4xl font-extrabold">₹49</span>
+                                <span class="text-gray-500">/month</span>
+                            </div>
+                            <p class="mt-4 text-gray-600 dark:text-gray-400">Sabse affordable finance learning.</p>
+                        </div>
+                        <ul class="space-y-4 mb-10 flex-grow">
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check-circle-2" class="text-green-500 w-5 h-5"></i>
+                                <span>Daily finance tips</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check-circle-2" class="text-green-500 w-5 h-5"></i>
+                                <span>SIP & MF basics</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check-circle-2" class="text-green-500 w-5 h-5"></i>
+                                <span>Community updates</span>
+                            </li>
+                        </ul>
+                        <a href="https://rzp.io/rzp/VnZo0OW" target="_blank" class="w-full text-center py-4 rounded-2xl font-bold border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition">Get Started</a>
+                    </div>
+
+                    <!-- Pro Plan -->
+                    <div class="glass p-10 rounded-[2.5rem] premium-shadow pro-glow relative card-hover flex flex-col scale-105 bg-gradient-to-br from-white to-blue-50 dark:from-gray-800 dark:to-blue-900/20 slide-in-right">
+                        <div class="absolute -top-4 right-8 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase shimmer">Best Value</div>
+                        <div class="mb-8">
+                            <h3 class="text-2xl font-bold mb-2">Pro Premium</h3>
+                            <div class="flex items-baseline space-x-1">
+                                <span class="text-4xl font-extrabold">₹199</span>
+                                <span class="text-gray-500">/month</span>
+                            </div>
+                            <p class="mt-4 text-gray-600 dark:text-gray-400">Serious learners ke liye deep analysis.</p>
+                        </div>
+                        <ul class="space-y-4 mb-10 flex-grow">
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="shield-check" class="text-blue-500 w-5 h-5"></i>
+                                <span>Advanced strategies</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="shield-check" class="text-blue-500 w-5 h-5"></i>
+                                <span>Priority support</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="shield-check" class="text-blue-500 w-5 h-5"></i>
+                                <span>Deep market insights</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="shield-check" class="text-blue-500 w-5 h-5"></i>
+                                <span>Risk management guides</span>
+                            </li>
+                        </ul>
+                        <a href="https://rzp.io/rzp/GO0KeiEJ" target="_blank" class="w-full text-center py-4 rounded-2xl font-bold gradient-btn text-white">Go Pro Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-20 reveal">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold mb-4">Learners Kya Bolte Hai? 💬</h2>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="glass p-8 rounded-3xl premium-shadow">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center font-bold text-blue-600">RK</div>
+                            <div class="ml-3">
+                                <p class="font-bold">Rahul Kumar</p>
+                                <div class="flex text-yellow-400 text-xs">★★★★★</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400">"Beginner ke liye best platform hai. Basic concept itne clear hue ki ab market se dar nahi lagta."</p>
+                    </div>
+                    <div class="glass p-8 rounded-3xl premium-shadow">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center font-bold text-green-600">SP</div>
+                            <div class="ml-3">
+                                <p class="font-bold">Sneha Patel</p>
+                                <div class="flex text-yellow-400 text-xs">★★★★★</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400">"Hinglish explanation mast hai! Complex cheezen bhi asani se samajh aa jati hai."</p>
+                    </div>
+                    <div class="glass p-8 rounded-3xl premium-shadow">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center font-bold text-purple-600">AD</div>
+                            <div class="ml-3">
+                                <p class="font-bold">Animesh Das</p>
+                                <div class="flex text-yellow-400 text-xs">★★★★★</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400">"₹49 ke hisaab se value bohot zyada hai. Rozana tips se investment discipline aa gaya."</p>
+                    </div>
+                </div>
+                <div class="mt-12 text-center text-gray-500 italic">
+                    FINLEARN focuses on long-term learning, not quick money schemes.
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Community -->
+        <section id="contact" class="py-20 glass m-4 md:m-12 rounded-[3rem] premium-shadow reveal">
+            <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-4xl font-extrabold mb-6">Connect with us 🤝</h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-400 mb-8">Hamari community ka hissa baniye aur financial freedom ki journey shuru karein.</p>
+                    
+                    <div class="space-y-6">
+                        <a href="mailto:finlearno@gmail.com" class="flex items-center space-x-4 p-4 rounded-2xl bg-white dark:bg-gray-800 premium-shadow hover:scale-105 transition">
+                            <div class="p-3 bg-red-100 text-red-600 rounded-xl">
+                                <i data-lucide="mail"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Email us</p>
+                                <p class="font-bold">finlearno@gmail.com</p>
+                            </div>
+                        </a>
+                        <a href="https://t.me/Salonirana5252" target="_blank" class="flex items-center space-x-4 p-4 rounded-2xl bg-white dark:bg-gray-800 premium-shadow hover:scale-105 transition">
+                            <div class="p-3 bg-blue-100 text-blue-600 rounded-xl">
+                                <i data-lucide="send"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Telegram Community</p>
+                                <p class="font-bold">Join FINLEARN Channel</p>
+                            </div>
+                        </a>
+                        <a href="https://www.instagram.com/finlearn.official.in" target="_blank" class="flex items-center space-x-4 p-4 rounded-2xl bg-white dark:bg-gray-800 premium-shadow hover:scale-105 transition">
+                            <div class="p-3 bg-pink-100 text-pink-600 rounded-xl">
+                                <i data-lucide="instagram"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Instagram</p>
+                                <p class="font-bold">@finlearn.official.in</p>
+                            </div>
+                        </a>
+                    </div>
+                    <p class="mt-8 text-sm text-gray-400">Payments are securely handled via Razorpay.</p>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl premium-shadow border border-gray-100 dark:border-gray-700">
+                    <form onsubmit="event.preventDefault(); alert('Hamare team aapse jald hi sampark karegi!')" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Aapka Naam</label>
+                            <input type="text" placeholder="Eg. Rahul Sharma" required class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:bg-gray-900 dark:border-gray-700 outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email Address</label>
+                            <input type="email" placeholder="name@example.com" required class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:bg-gray-900 dark:border-gray-700 outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Message</label>
+                            <textarea rows="4" placeholder="Aapka sawal ya feedback..." class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:bg-gray-900 dark:border-gray-700 outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full gradient-btn text-white font-bold py-4 rounded-xl">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-400 py-16">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-1">
+                <div class="logo-container mb-6">
+                    <svg width="48" height="44" viewBox="0 0 300 220">
+                        <defs>
+                            <linearGradient id="footShieldBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0090ff"/>
+                                <stop offset="50%" stop-color="#0078e0"/>
+                                <stop offset="100%" stop-color="#005bb5"/>
+                            </linearGradient>
+                            <linearGradient id="footGoldTop" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#f8d27a"/>
+                                <stop offset="100%" stop-color="#c48712"/>
+                            </linearGradient>
+                            <linearGradient id="footGoldBottom" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f1b933"/>
+                                <stop offset="100%" stop-color="#c57b10"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Shield main -->
+                        <path d="M150 10 C120 25 90 35 60 40 L60 120 C60 160 95 190 150 210 C205 190 240 160 240 120 L240 40 C210 35 180 25 150 10 Z" fill="url(#footShieldBlue)"/>
+                        <!-- Gold lower -->
+                        <path d="M60 115 L60 120 C60 160 95 190 150 210 C205 190 240 160 240 120 L240 115 C215 140 188 155 150 160 C112 155 85 140 60 115 Z" fill="url(#footGoldBottom)" opacity="0.95"/>
+                        <!-- Bars -->
+                        <rect x="90" y="105" width="26" height="60" rx="6" fill="url(#footGoldTop)"/>
+                        <rect x="130" y="85" width="26" height="80" rx="6" fill="url(#footGoldTop)"/>
+                        <rect x="170" y="65" width="26" height="100" rx="6" fill="url(#footGoldTop)"/>
+                        <!-- Arrow -->
+                        <path d="M75 145 C110 135 130 120 155 105 C180 90 205 75 230 60" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
+                        <path d="M214 54 L235 52 L232 73" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="text-xl font-extrabold">
+                        <span class="logo-fin">FIN</span><span class="logo-learn">LEARN</span>
+                    </span>
+                </div>
+                <p class="text-sm leading-relaxed mb-6">Bharat ka sabse easy finance education platform. Humara mission hai har Indian ko financially independent banana.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="hover:text-white transition"><i data-lucide="facebook"></i></a>
+                    <a href="#" class="hover:text-white transition"><i data-lucide="twitter"></i></a>
+                    <a href="#" class="hover:text-white transition"><i data-lucide="linkedin"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Quick Links</h4>
+                <ul class="space-y-4 text-sm">
+                    <li><a href="#" class="hover:text-blue-400">About FINLEARN</a></li>
+                    <li><a href="#market" class="hover:text-blue-400">Live Markets</a></li>
+                    <li><a href="#sip" class="hover:text-blue-400">SIP Calculator</a></li>
+                    <li><a href="#pricing" class="hover:text-blue-400">Premium Plans</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Legal</h4>
+                <ul class="space-y-4 text-sm">
+                    <li><a href="#" class="hover:text-blue-400">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-blue-400">Terms & Conditions</a></li>
+                    <li><a href="#" class="hover:text-blue-400">Refund Policy</a></li>
+                    <li><a href="#" class="hover:text-blue-400">Disclaimer</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Disclaimer</h4>
+                <p class="text-[10px] leading-relaxed">
+                    Stock market investments are subject to market risks. Read all scheme related documents carefully before investing. FINLEARN is an education platform and does not provide SEBI registered investment advice.
+                </p>
+                <p class="mt-4 text-xs font-bold text-gray-500">© 2026 FINLEARN. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Help Button -->
+    <a href="https://t.me/Salonirana5252" target="_blank" class="fixed bottom-24 right-6 md:bottom-8 md:right-8 bg-blue-600 text-white p-4 rounded-full shadow-2xl hover:scale-110 transition z-40">
+        <i data-lucide="help-circle"></i>
+    </a>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Enhanced Theme System
+        const html = document.documentElement;
+        const themeOptions = document.querySelectorAll('.theme-option');
+        
+        function setTheme(theme) {
+            // Remove all theme classes
+            html.classList.remove('dark', 'dark-blue');
+            
+            // Add selected theme
+            if (theme !== 'light') {
+                html.classList.add(theme);
+            }
+            
+            // Update active state
+            themeOptions.forEach(opt => {
+                opt.classList.remove('active');
+                if (opt.dataset.theme === theme) {
+                    opt.classList.add('active');
+                }
+            });
+            
+            localStorage.setItem('theme', theme);
+        }
+        
+        themeOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                setTheme(option.dataset.theme);
+            });
+        });
+        
+        // Initialize theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        setTheme(savedTheme);
+
+        // Loader removal
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                loader.style.transition = 'opacity 0.5s ease';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    animateCounters();
+                }, 500);
+            }, 1500);
+        });
+
+        // Counters
+        function animateCounters() {
+            const animate = (id, target, suffix = '') => {
+                const el = document.getElementById(id);
+                let current = 0;
+                const step = target / 100;
+                const interval = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        el.innerText = target + suffix;
+                        clearInterval(interval);
+                    } else {
+                        el.innerText = Math.floor(current) + suffix;
+                    }
+                }, 20);
+            };
+            animate('counter-users', 12500, '+');
+            animate('counter-rating', 4.9, '/5');
+        }
+
+        // Market Simulation Data with P&L tracking
+        const marketData = [
+            { id: 'market-1', assets: [
+                { name: 'NIFTY 50', price: 22120.45, change: 0.85, basePrice: 22000 },
+                { name: 'BANK NIFTY', price: 46812.30, change: -0.42, basePrice: 47000 },
+                { name: 'SENSEX', price: 72800.15, change: 0.72, basePrice: 72300 }
+            ]},
+            { id: 'market-2', assets: [
+                { name: 'RELIANCE', price: 2950.40, change: 1.25, basePrice: 2915 },
+                { name: 'TCS', price: 4120.80, change: -0.15, basePrice: 4127 },
+                { name: 'HDFC BANK', price: 1450.25, change: 0.45, basePrice: 1444 }
+            ]},
+            { id: 'market-3', assets: [
+                { name: 'Bitcoin', price: 62450.00, change: 2.45, basePrice: 60960 },
+                { name: 'NASDAQ', price: 16250.75, change: 1.12, basePrice: 16071 }
+            ]}
+        ];
+
+        // Cache for sparkline charts so we don't recreate them every update
+        const sparklineCharts = {};
+
+        function renderMarket(initial = false) {
+            marketData.forEach(dashboard => {
+                const container = document.getElementById(dashboard.id);
+                if (!container) return;
+                container.innerHTML = '';
+
+                dashboard.assets.forEach((asset, idx) => {
+                    const isPositive = asset.change >= 0;
+                    const pnlPercent = ((asset.price - asset.basePrice) / asset.basePrice * 100).toFixed(2);
+                    const pnlAmount = asset.price - asset.basePrice;
+                    const rowClass = isPositive ? 'profit' : 'loss';
+                    const sentimentWidth = Math.min(Math.abs(asset.change) * 20, 100);
+
+                    const row = document.createElement('div');
+                    row.className = `market-row-pro ${rowClass}`;
+                    row.innerHTML = `
+                        <!-- Asset Info -->
+                        <div class="asset-info">
+                            <div class="asset-icon ${isPositive ? 'up' : 'down'}">
+                                ${asset.name.substring(0, 2)}
+                            </div>
+                            <div class="asset-details">
+                                <h4>${asset.name}</h4>
+                                <span>${isPositive ? 'Uptrend in focus' : 'Risk-off sentiment'}</span>
+                            </div>
+                        </div>
+
+                        <!-- Price Section -->
+                        <div class="price-section">
+                            <p class="current-price">₹${asset.price.toLocaleString('en-IN', {minimumFractionDigits: 2})}</p>
+                            <span class="price-change ${isPositive ? 'up' : 'down'} ${asset.flashClass || ''}">
+                                ${isPositive ? '▲' : '▼'} ${Math.abs(asset.change)}%
+                            </span>
+                        </div>
+
+                        <!-- P&L Analytics (Right Side) -->
+                        <div class="analytics-section">
+                            <div class="pnl-badge ${isPositive ? 'profit' : 'loss'}">
+                                <i data-lucide="${isPositive ? 'trending-up' : 'trending-down'}" class="w-3 h-3"></i>
+                                <span>${isPositive ? '+' : ''}${pnlPercent}%</span>
+                            </div>
+                            <span class="pnl-amount">${isPositive ? '+' : '-'}₹${Math.abs(pnlAmount).toFixed(0).toLocaleString('en-IN')}</span>
+                            <div class="sentiment-bar">
+                                <div class="sentiment-fill ${isPositive ? 'bullish' : 'bearish'}" style="width: ${sentimentWidth}%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Sparkline -->
+                        <div class="sparkline-wrap">
+                            <canvas id="chart-${dashboard.id}-${idx}"></canvas>
+                        </div>
+                    `;
+                    container.appendChild(row);
+
+                    // Sparkline setup/update (only animate first time)
+                    const canvasId = `chart-${dashboard.id}-${idx}`;
+                    const canvas = document.getElementById(canvasId);
+                    if (!canvas) return;
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = 100;
+                    canvas.height = 50;
+
+                    // Maintain a small history for smoother updates
+                    if (!asset.sparklineHistory) {
+                        asset.sparklineHistory = Array.from({ length: 10 }, () => 50);
+                    }
+                    const last = asset.sparklineHistory[asset.sparklineHistory.length - 1];
+                    const drift = (Math.random() - 0.5) * 8 * (isPositive ? 1 : -1);
+                    const next = Math.max(10, Math.min(90, last + drift));
+                    asset.sparklineHistory.push(next);
+                    if (asset.sparklineHistory.length > 10) asset.sparklineHistory.shift();
+
+                    const gradient = ctx.createLinearGradient(0, 0, 0, 50);
+                    gradient.addColorStop(0, isPositive ? 'rgba(16, 185, 129, 0.4)' : 'rgba(239, 68, 68, 0.4)');
+                    gradient.addColorStop(1, 'transparent');
+
+                    const key = `${dashboard.id}-${idx}`;
+                    if (!sparklineCharts[key]) {
+                        sparklineCharts[key] = new Chart(ctx, {
+                            type: 'line',
+                            data: {
+                                labels: Array.from({ length: asset.sparklineHistory.length }, (_, i) => i),
+                                datasets: [{
+                                    data: asset.sparklineHistory,
+                                    borderColor: isPositive ? '#10b981' : '#ef4444',
+                                    backgroundColor: gradient,
+                                    borderWidth: 2.0,
+                                    pointRadius: 0,
+                                    fill: true,
+                                    tension: 0.5
+                                }]
+                            },
+                            options: {
+                                responsive: false,
+                                maintainAspectRatio: false,
+                                plugins: { legend: { display: false }, tooltip: { enabled: false } },
+                                scales: { x: { display: false }, y: { display: false, min: 0, max: 100 } },
+                                animation: initial ? { duration: 600 } : false
+                            }
+                        });
+                    } else {
+                        const chart = sparklineCharts[key];
+                        chart.data.datasets[0].data = asset.sparklineHistory;
+                        chart.data.datasets[0].borderColor = isPositive ? '#10b981' : '#ef4444';
+                        chart.update('none');
+                    }
+                });
+            });
+            lucide.createIcons();
+        }
+        renderMarket(true);
+
+        // SIP Calculator
+        const sipMonthly = document.getElementById('sip-monthly');
+        const sipReturn = document.getElementById('sip-return');
+        const sipYears = document.getElementById('sip-years');
+        const sipMonthlyRange = document.getElementById('sip-monthly-range');
+        const sipReturnRange = document.getElementById('sip-return-range');
+        const sipYearsRange = document.getElementById('sip-years-range');
+
+        let sipChart;
+
+        function calculateSIP() {
+            const P = parseFloat(sipMonthly.value);
+            const r = parseFloat(sipReturn.value) / 100 / 12;
+            const n = parseFloat(sipYears.value) * 12;
+
+            const totalInvested = P * n;
+            const finalWealth = P * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+            const wealthGained = finalWealth - totalInvested;
+
+            document.getElementById('sip-total-invested').innerText = `₹${Math.round(totalInvested).toLocaleString()}`;
+            document.getElementById('sip-wealth-gained').innerText = `₹${Math.round(wealthGained).toLocaleString()}`;
+            document.getElementById('sip-final-wealth').innerText = `₹${Math.round(finalWealth).toLocaleString()}`;
+            document.getElementById('display-years').innerText = sipYears.value;
+
+            updateSIPChart(P, parseFloat(sipReturn.value) / 100, parseInt(sipYears.value));
+        }
+
+        function updateSIPChart(P, annualRate, years) {
+            const labels = [];
+            const investedData = [];
+            const wealthData = [];
+            const r = annualRate / 12;
+
+            for (let i = 1; i <= years; i++) {
+                labels.push(`Yr ${i}`);
+                const n = i * 12;
+                const totalInvested = P * n;
+                const finalWealth = P * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+                investedData.push(totalInvested);
+                wealthData.push(finalWealth);
+            }
+
+            if (sipChart) sipChart.destroy();
+            const ctx = document.getElementById('sipChart').getContext('2d');
+            sipChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Total Wealth',
+                            data: wealthData,
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Invested Amount',
+                            data: investedData,
+                            borderColor: '#94a3b8',
+                            borderDash: [5, 5],
+                            fill: false,
+                            tension: 0.1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    },
+                    scales: {
+                        y: {
+                            ticks: {
+                                callback: value => '₹' + value.toLocaleString()
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        [sipMonthly, sipReturn, sipYears, sipMonthlyRange, sipReturnRange, sipYearsRange].forEach(el => {
+            el.addEventListener('input', (e) => {
+                if(e.target.type === 'range') {
+                    const targetId = e.target.id.replace('-range', '');
+                    document.getElementById(targetId).value = e.target.value;
+                } else {
+                    const rangeId = e.target.id + '-range';
+                    document.getElementById(rangeId).value = e.target.value;
+                }
+                calculateSIP();
+            });
+        });
+
+        calculateSIP();
+
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.createElement('div');
+            particlesContainer.className = 'particles';
+            document.body.appendChild(particlesContainer);
+            
+            // Fewer particles to avoid lag on low-end mobiles
+            for (let i = 0; i < 10; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.animationDuration = (12 + Math.random() * 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Enhanced Market Updates with realistic fluctuations (optimized)
+        setInterval(() => {
+            marketData.forEach(d => {
+                d.assets.forEach(a => {
+                    const oldPrice = a.price;
+                    // Smaller fluctuations & less intense updates for smoother performance
+                    const fluctuation = (Math.random() - 0.5) * 0.003;
+                    a.price = Math.max(1, a.price + a.price * fluctuation);
+                    const move = a.price - oldPrice;
+                    a.change = parseFloat((move / oldPrice * 100).toFixed(2));
+
+                    // Add flash class for quick visual feedback
+                    a.flashClass = move >= 0 ? 'price-up' : 'price-down';
+                });
+            });
+            renderMarket();
+        }, 4000);
+
+        // Scroll reveal observer
+        const revealEls = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.18 });
+
+        revealEls.forEach(el => observer.observe(el));
+
+    </script>
+</body>
+</html>
